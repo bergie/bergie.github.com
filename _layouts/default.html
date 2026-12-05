@@ -21,6 +21,10 @@
     <meta name="theme-color" content="#647086">
     <meta name="google-site-verification" content="ge5GAC0xnAgFKsZdHP3DD9KbNYPM0d4F5SpK0ivCJtg">
     <meta property="fb:admins" content="722463139">
+    {% assign source_ext = page.path | split: '.' | last %}
+    {% if source_ext == 'md' %}
+    <link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/bergie/bergie.github.com/master/{{ page.path }}">
+    {% endif %}
     {% if page.categorization %}
     <link rel="alternate" type="application/rss+xml" href="{{ base }}/blog/category/{{ page.categorization }}/rss.xml" title="'{{ page.categorization }}' feed">
     {% else %}
