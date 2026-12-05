@@ -25,6 +25,18 @@ jobs:
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         SOURCE_DIR: _site
         AWS_S3_BUCKET: bergie.iki.fi
+    - name: Set well-known content types
+      run: |
+        aws s3api copy-object \
+          --bucket "${AWS_S3_BUCKET}" \
+          --key ".well-known/toc.opml" \
+          --copy-source "${AWS_S3_BUCKET}/.well-known/toc.opml" \
+          --content-type "text/x-opml" \
+          --metadata-directive REPLACE
+      env:
+        AWS_REGION: eu-central-1
+        AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
     - name: Invalidate CloudFront cache
       uses: chetan/invalidate-cloudfront-action@master
       env:
